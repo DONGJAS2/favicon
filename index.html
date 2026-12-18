@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파비콘 만들기 | 이미지 ICO 변환 · PNG 아이콘 생성기 - 도구모아24</title>
+<meta name="description" content="JPG, PNG, WebP 로고나 사진으로 브라우저용 파비콘을 만드세요. 16·32·48px를 담은 ICO, 7가지 크기의 PNG, 홈페이지 적용 코드를 무료로 제공합니다.">
+<link rel="canonical" href="https://favicon.toolmoa24.com/">
+<meta name="theme-color" content="#f7f8fc">
+<meta property="og:title" content="파비콘 만들기 · 도구모아24">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://favicon.toolmoa24.com/">
+<meta property="og:description" content="브라우저 탭에서 내 로고를 미리 보고 ICO와 PNG 아이콘으로 저장하세요.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1CV1XVZ0NC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1CV1XVZ0NC');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9264947296424606" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171b27;--muted:#5d657c;--blue:#5146e5;--line:#e1e4ee;--tint:#f0efff}
+body{margin:0;background:#f7f8fc;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;letter-spacing:-.025em}
+button,input,select{font:inherit;color:inherit;accent-color:var(--blue)}button,a,select{cursor:pointer;touch-action:manipulation}button{background:#fff;border:1px solid var(--line);font-weight:650;border-radius:10px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+button:hover:not(:disabled){background:#f3f4fa}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #948bff;outline-offset:2px}
+a{text-decoration:none;color:var(--muted)}a:hover{color:var(--blue)}[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap,main,footer{width:min(1140px,92%);margin:auto}.row,.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.wrap{height:68px}
+.brand{display:flex;gap:11px;color:var(--ink);font-size:20px;font-weight:850;align-items:center;letter-spacing:-.05em}
+.mark{display:grid;grid-template-columns:repeat(2,12px);gap:3px;transform:rotate(-7deg)}.mark b{height:12px;border-radius:4px;background:var(--blue)}.mark b:nth-child(2){background:#a89dfb;transform:translate(2px,-2px)}.mark b:nth-child(3){background:#7c72f7}
+nav{display:flex;gap:24px;font-size:14px;font-weight:600}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,38px);letter-spacing:-.055em;line-height:1.3;margin-bottom:7px}h2{font-size:19px;letter-spacing:-.04em}p,small{color:var(--muted)}
+.hero{margin:36px 0 22px}.primary{background:var(--blue);color:white;border-color:var(--blue);padding:12px 21px}.primary:hover:not(:disabled){background:#4035cc}
+
+:root{--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{overflow-wrap:anywhere}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+button{font-size:14px}button:active:not(:disabled){transform:translateY(1px)}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(336px,1fr);gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;min-width:0;box-shadow:0 3px 10px #1d1c4005}
+#editor{overflow:hidden;display:flex;flex-direction:column}.bar{padding:14px 20px;min-height:58px;flex-wrap:wrap;gap:6px}.bar strong{font-size:14px}.bar span{font-size:13px;color:var(--muted)}
+.flat{border:0;background:transparent;color:#5043cf;padding:5px 7px;margin-right:-6px;font-size:13px;gap:4px}.flat svg{width:16px;height:16px}
+#stage{display:grid;place-items:center;position:relative;min-height:300px;flex:1;padding:28px;background-color:#f0f1fb;background-image:radial-gradient(#cfd3e7 1px,transparent 1px);background-size:15px 15px;border-block:1px solid var(--line)}
+#preview{display:block;max-width:100%;height:auto;width:232px;box-shadow:0 5px 24px #24224412}
+.check{background:repeating-conic-gradient(#e6e7ed 0 25%,#fff 0 50%) 0 0 /16px 16px}
+#drag{display:none;place-items:center;position:absolute;inset:12px;border-radius:12px;border:2px dashed var(--blue);background:#fcfcffeb;color:var(--blue);font-size:17px;font-weight:700;pointer-events:none}
+#stage.over #drag{display:grid}
+.minis{padding:17px 18px;display:flex;align-items:center;justify-content:space-evenly;gap:16px}
+.tab{min-width:0;flex:1;border-radius:10px;background:#eff0f6;padding:10px 10px 0;border-bottom:1px solid var(--line)}
+.tab div{background:white;display:flex;align-items:center;gap:9px;border-radius:9px 9px 0 0;padding:8px 12px;font-size:13px;min-height:39px}.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab i{font-style:normal;margin-left:auto;font-size:15px}.dark{background:#242535;border-color:#38394b}.dark div{background:#3b3d51;color:#fff}
+.tab canvas{flex:none;display:block}
+.sizes{display:flex;align-items:flex-end;justify-content:center;padding:15px;border-top:1px solid var(--line);gap:38px}.sizes div{display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+aside{padding:21px 23px}aside h2{font-size:18px}.title,fieldset{margin:0 0 16px;min-width:0;border:0;padding:0}
+legend,.label,label{font-size:14px;font-weight:650}.line{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:12px}
+legend{padding:0;margin-bottom:7px}.switch{display:flex;gap:7px}.switch button{flex:1;padding:10px 5px;font-size:14px;min-width:0;gap:7px}
+button[aria-pressed=true]{background:var(--tint);color:#4337c5;border-color:#8275f3}.shape{display:inline-block;width:15px;height:15px;border:1.7px solid currentColor}.rounded{border-radius:5px}.circle{border-radius:50%}
+.tint{display:flex;gap:6px;align-items:center}.tint button,.tint input{border-radius:50%;width:29px;height:29px;display:block;padding:0;border:1px solid #d3d6e0;cursor:pointer}.tint button[aria-pressed=true],.tint input.active{outline:2px solid var(--blue);outline-offset:2px}
+.tint button.check{background-size:10px 10px}.tint input{border:none;overflow:hidden;background:none}.tint input::-webkit-color-swatch-wrapper{padding:0}.tint input::-webkit-color-swatch,.tint input::-moz-color-swatch{border:0;border-radius:50%}
+input[type=range]{display:block;flex:1;min-width:0;height:24px;margin:0;width:100%}output{text-align:right;color:#5146cd;font-size:13px;min-width:36px;font-variant-numeric:tabular-nums}
+.download{margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}#ico,#zip{width:100%;padding:11px 12px}#zip{margin-top:9px}
+.png{display:flex;gap:7px;margin-top:9px}select{border-radius:10px;border:1px solid #d3d8e5;background:white;font-size:14px;flex:1;min-width:0;padding:8px}.png button{padding:9px 14px}
+#status{font-size:12px;margin-top:10px;line-height:1.5}.privacy{display:flex;gap:7px;align-items:center;margin:15px 0;font-size:13px}.privacy svg{width:16px;height:16px}
+.guide{padding:23px 26px;margin:20px 0 17px}.guide p{margin-top:9px;font-size:14px;line-height:1.8}.guide strong{color:var(--ink)}.guide h2{font-size:18px}
+pre{background:#f5f6fc;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font:13px/1.8 var(--mono);overflow-x:auto;letter-spacing:0;margin:12px 0;color:#383f66;user-select:all}
+footer{font-size:13px;padding:0 0 30px;color:var(--muted)}footer a{color:#4943b2;text-decoration:underline;text-underline-offset:3px}
+#notice{background:#fff0ec;color:#912a20;font-size:14px;padding:12px 16px;border-radius:10px;margin-bottom:14px}
+#toast{position:fixed;bottom:22px;background:#232541;z-index:5;color:white;left:50%;transform:translateX(-50%);padding:12px 18px;width:max-content;max-width:92%;border-radius:10px;font-size:14px}#toast:empty{display:none}
+@media(max-width:950px){.minis{gap:8px;padding:13px 12px}.tab{padding:6px 6px 0}.tab div{padding:8px;gap:6px}.layout{gap:14px}aside{padding:18px}.sizes{gap:25px}.hero p{font-size:14px}}
+@media(max-width:790px){.layout{grid-template-columns:1fr}.wrap,main,footer{max-width:650px}#stage{min-height:210px;padding:22px}#preview{width:182px}.hero{margin:22px 0 17px;flex-wrap:wrap}.bar{padding:11px 16px;min-height:48px}.sizes{padding:11px;gap:28px}.minis{padding-block:12px}.guide{padding:18px 19px}.switch button{font-size:14px}.card{border-radius:15px}.tint{gap:10px}.tint button,.tint input{width:31px;height:31px}}
+@media(max-width:600px){.wrap{height:60px}.brand{font-size:18px}nav{font-size:13px;gap:15px}.hero h1{font-size:28px}.hero>div,.hero button{width:100%}.hero button{padding:10px 16px}.hero{gap:13px}.tab i{display:none}.tab div{font-size:12px;min-height:33px}.bar span{font-size:12px}.guide h2{font-size:16px}.guide p{font-size:13px}pre{font-size:12px}.guide .flat{font-size:12px}.privacy{align-items:flex-start}.privacy svg{margin-top:3px}.shape{width:13px;height:13px}}
+@media(max-width:365px){aside{padding:14px}.tint{gap:7px}.tint button,.tint input{width:26px;height:26px}.switch button{font-size:13px;gap:4px}.brand{font-size:16px}.guide{padding:14px}.sizes{gap:21px}.guide .row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://toolmoa24.com/"><i class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b></i>도구모아24</a><nav><a href="#guide">사용법</a><a href="https://toolmoa24.com/">전체 도구</a></nav></div></header>
+
+<main>
+<div class="row hero"><div><h1>파비콘 만들기</h1><p>사진이나 로고를 브라우저 탭에 어울리는 아이콘으로 바꿔 보세요.</p></div>
+<button class="primary" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg> 이미지 불러오기</button><input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden></div>
+<noscript>파비콘을 만들려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+<div id="notice" hidden role="alert"></div>
+<div class="layout">
+<section class="card" id="editor" aria-label="파비콘 미리보기">
+<div class="row bar"><div class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 17l6-6 3 3 4-4 5 5M8 7h.1"/></svg><strong id="source">예시 로고</strong><span id="dims">512 × 512 px</span></div><button class="flat" id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> 예시로 돌아가기</button></div>
+<div id="stage"><canvas class="check" id="preview" width="512" height="512" role="img" aria-label="편집 결과 확대 보기"></canvas><div id="drag">이미지 한 장을 여기에 놓으세요</div></div>
+<div class="minis" aria-label="밝은 탭과 어두운 탭 미리보기">
+<div class="tab"><div><canvas id="light" width="16" height="16"></canvas><span>내 웹사이트</span><i aria-hidden="true">×</i></div></div>
+<div class="tab dark"><div><canvas id="dark" width="16" height="16"></canvas><span>내 웹사이트</span><i aria-hidden="true">×</i></div></div>
+</div>
+<div class="sizes" aria-label="출력 크기별 미리보기"><div><canvas id="s16" width="16" height="16"></canvas>16px</div><div><canvas id="s32" width="32" height="32"></canvas>32px</div><div><canvas id="s48" width="48" height="48"></canvas>48px</div><div><canvas id="s64" width="64" height="64"></canvas>64px</div></div>
+</section>
+<aside class="card">
+<div class="row title"><h2>아이콘 설정</h2><button id="reset" class="flat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> 초기화</button></div>
+<fieldset><legend>이미지 맞춤</legend><div class="switch" id="fit"><button data-value="contain" aria-pressed="true">전체 보이기</button><button data-value="cover" aria-pressed="false">가득 채우기</button></div>
+<div class="line" id="posRow" hidden><label for="pos" id="posLabel">위치</label><input type="range" id="pos" min="0" max="100" value="50"><output for="pos" id="posOut">50%</output></div>
+</fieldset>
+<fieldset><legend>모양</legend><div class="switch" id="shape">
+<button data-value="square" aria-pressed="false"><i class="shape"></i>사각형</button>
+<button data-value="round" aria-pressed="true"><i class="shape rounded"></i>둥글게</button>
+<button data-value="circle" aria-pressed="false"><i class="shape circle"></i>원형</button>
+</div></fieldset>
+<div class="line"><span class="label" id="bgLabel">배경색</span><div id="bg" class="tint" role="group" aria-labelledby="bgLabel">
+<button data-value="none" class="check" title="투명" aria-label="투명" aria-pressed="true"></button>
+<button data-value="#ffffff" style="background:#fff" aria-label="흰색" title="흰색" aria-pressed="false"></button>
+<button data-value="#202438" style="background:#202438" aria-label="짙은 남색" title="짙은 남색" aria-pressed="false"></button>
+<button data-value="#5748e6" style="background:#5748e6" aria-label="보라색" title="보라색" aria-pressed="false"></button>
+<input id="custom" type="color" value="#ffaf42" aria-label="직접 배경색 선택" title="직접 배경색 선택"></div></div>
+<div class="line"><label for="pad">안쪽 여백</label><input id="pad" type="range" value="0" min="0" max="35"><output id="padOut" for="pad">0%</output></div>
+<div class="download">
+<button id="ico" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 파비콘 ICO 저장</button>
+<div class="png"><select id="size" aria-label="PNG 크기"><option value="16">16 × 16 px</option><option value="32">32 × 32 px</option><option value="48">48 × 48 px</option><option value="64">64 × 64 px</option><option value="180">180 × 180 px</option><option value="192">192 × 192 px</option><option value="512" selected>512 × 512 px</option></select><button id="png"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> PNG 저장</button></div>
+<button id="zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 전체 ZIP 저장</button>
+<p id="status">ICO에는 16·32·48px가 들어가요. ZIP에는 ICO, PNG 7종과 적용 안내가 들어가요.</p>
+</div></aside>
+</div>
+<p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg> 이미지는 이 기기에서만 처리해요. JPG · PNG · WebP 한 장을 끌어 놓거나 붙여넣어도 돼요.</p>
+<section id="guide" class="card guide"><div class="row"><h2>내 홈페이지에 파비콘 넣는 법</h2><button class="flat" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM6 15H3V3h12v3"/></svg> 코드 복사</button></div>
+<p>원하는 모양으로 만든 뒤 <strong>파비콘 ICO 저장</strong>을 누르세요. 내려받은 파일을 <strong>favicon.ico</strong>라는 이름으로 사이트 최상위 폴더에 넣고, 아래 한 줄을 홈페이지 HTML의 <strong>&lt;head&gt;</strong> 안에 추가하세요.</p>
+<pre id="snippet" tabindex="0">&lt;link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"&gt;</pre>
+<p><strong>잘 보이는 아이콘</strong>　글자가 많은 사진은 작은 탭에서 알아보기 어려워요. 로고나 한 글자처럼 단순한 이미지를 쓰고 밝은 탭과 어두운 탭을 모두 확인해 보세요. 원본이 작으면 큰 PNG에서 흐릿해질 수 있어요.</p>
+<p><strong>여백과 잘림</strong>　전체 보이기는 비율을 유지하고, 가득 채우기는 정사각형으로 잘라요. 둥근 모양이나 원형을 고르면 모서리 부분이 잘릴 수 있어요. 배경색은 투명한 부분과 여백에만 적용돼요.</p>
+<p><strong>지원 범위</strong>　25 MiB 이하, 한 변 최대 8,192px, 전체 16,777,216픽셀 이하의 이미지 한 장을 지원해요. 움직이는 이미지는 한 프레임으로 만들어요. 새 아이콘은 브라우저 캐시 때문에 바로 보이지 않을 수 있어요.</p>
+</section></main>
+<footer>이 도구는 사진을 서버에 업로드하지 않습니다. Google 애널리틱스와 애드센스는 방문 통계 및 광고를 위해 쿠키와 접속 정보를 처리할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener noreferrer" target="_blank">Google 데이터 이용 안내 ↗</a>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+(() => {
+"use strict";
+// Windows icon directory followed by 32-bit DIBs and DWORD-aligned 1-bit AND masks.
+function makeICO(images) {
+  if (!Array.isArray(images) || !images.length || images.length > 256)
+    throw new Error('아이콘 크기를 확인해 주세요.');
+  const seen = new Set();
+  let total = 6 + images.length * 16;
+  const frames = images.map(img => {
+    const n = img.width, pixels = img.data;
+    if (!Number.isInteger(n) || n < 1 || n > 256 || n !== img.height || seen.has(n) ||
+        !ArrayBuffer.isView(pixels) || pixels.BYTES_PER_ELEMENT !== 1 || pixels.length !== n*n*4)
+      throw new Error('정사각형 RGBA 이미지와 크기를 확인해 주세요.');
+    seen.add(n);
+    const stride = Math.ceil(n / 32) * 4;
+    const size = 40 + n*n*4 + n*stride, base = total;
+    total += size;
+    return {n, pixels, stride, size, base};
+  });
+  const out = new Uint8Array(total), view = new DataView(out.buffer);
+  const u16 = (p,v) => view.setUint16(p,v,true), u32 = (p,v) => view.setUint32(p,v,true);
+  u16(2,1); u16(4,frames.length);
+  frames.forEach(({n,pixels,stride,size,base},i) => {
+    const rec = 6 + i*16;
+    out[rec] = out[rec+1] = n & 255;
+    u16(rec+4,1); u16(rec+6,32); u32(rec+8,size); u32(rec+12,base);
+    u32(base,40); u32(base+4,n); u32(base+8,n*2);
+    u16(base+12,1); u16(base+14,32); u32(base+20,n*n*4);
+    let dest = base+40;
+    const mask = dest + n*n*4;
+    for (let y=0; y<n; y++) {
+      let src = (n-1-y)*n*4;
+      for (let x=0; x<n; x++, src+=4) {
+        out[dest++] = pixels[src+2]; out[dest++] = pixels[src+1];
+        out[dest++] = pixels[src]; out[dest++] = pixels[src+3];
+        if (pixels[src+3] === 0) out[mask+y*stride+(x>>3)] |= 0x80 >> (x&7);
+      }
+    }
+  });
+  return out;
+}
+
+// Classic ZIP, method 0 (stored). Sizes and CRCs are known before the headers are written.
+function makeZIP(entries) {
+  if (!Array.isArray(entries) || !entries.length || entries.length >= 65535)
+    throw new Error('ZIP 파일 개수를 확인해 주세요.');
+  const encoder = new TextEncoder(), seen = new Set(), stamp = new Date();
+  const date = ((Math.max(1980,Math.min(2107,stamp.getFullYear()))-1980)<<9) |
+               ((stamp.getMonth()+1)<<5) | stamp.getDate();
+  const time = (stamp.getHours()<<11) | (stamp.getMinutes()<<5) | (stamp.getSeconds()>>1);
+  const crcTable = new Uint32Array(256);
+  for (let i=0; i<256; i++) {
+    let v=i;
+    for (let k=0; k<8; k++) v=(v>>>1)^((v&1)?0xedb88320:0);
+    crcTable[i]=v;
+  }
+  let total = 22;
+  const list = entries.map(({name,bytes}) => {
+    if (typeof name !== 'string' || !name || /[\\:*?"<>|\x00-\x1f]/.test(name) ||
+        name.split('/').some(s=>!s || /[ .]$/.test(s)) || seen.has(name.toLowerCase()) ||
+        !ArrayBuffer.isView(bytes) || bytes.BYTES_PER_ELEMENT !== 1)
+      throw new Error('압축할 파일 이름과 내용을 확인해 주세요.');
+    seen.add(name.toLowerCase());
+    const label = encoder.encode(name);
+    total += 30 + 46 + 2*label.length + bytes.length;
+    if (label.length > 65535 || total >= 0xffffffff)
+      throw new Error('압축할 파일 크기를 줄여 주세요.');
+    let crc=0xffffffff;
+    for (let i=0; i<bytes.length; i++) crc=(crc>>>8)^crcTable[(crc^bytes[i])&255];
+    return {label, bytes, crc:(crc^0xffffffff)>>>0, offset:0};
+  });
+  const out=new Uint8Array(total), view=new DataView(out.buffer);
+  let p=0;
+  function u16(v){view.setUint16(p,v,true);p+=2}
+  function u32(v){view.setUint32(p,v,true);p+=4}
+  function put(buf){out.set(buf,p);p+=buf.length}
+  function header(f){
+    u16(20); u16(0x800); u16(0); u16(time); u16(date);
+    u32(f.crc); u32(f.bytes.length); u32(f.bytes.length); u16(f.label.length); u16(0);
+  }
+  for (const f of list) {
+    f.offset=p;
+    u32(0x04034b50); header(f); put(f.label); put(f.bytes);
+  }
+  const start=p;
+  for (const f of list) {
+    u32(0x02014b50); u16(20); header(f);
+    u16(0); u16(0); u16(0); u32(0); u32(f.offset); put(f.label);
+  }
+  const length=p-start;
+  u32(0x06054b50); u16(0); u16(0); u16(list.length); u16(list.length);
+  u32(length); u32(start); u16(0);
+  return out;
+}
+
+const $=id=>document.getElementById(id);
+const sizes=[16,32,48,64,180,192,512];
+const state={fit:'contain',shape:'round',bg:'none'};
+let revision=0, source, timer, busy=false;
+function warn(t=''){$('notice').textContent=t;$('notice').hidden=!t}
+function say(t){
+ clearTimeout(timer);
+ $('toast').textContent=t;
+ timer=setTimeout(()=>{$('toast').textContent=''},2500);
+}
+function square(n){
+ const c=document.createElement('canvas');c.width=c.height=n;return c;
+}
+function rounded(ctx,x,y,n,r) {
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);
+ ctx.arcTo(x+n,y,x+n,y+n,r);ctx.arcTo(x+n,y+n,x,y+n,r);
+ ctx.arcTo(x,y+n,x,y,r);ctx.arcTo(x,y,x+n,y,r);
+ ctx.closePath();
+}
+function demo(){
+ const c=square(512),g=c.getContext('2d');
+ const grad=g.createLinearGradient(40,0,450,510);
+ grad.addColorStop(0,'#8770ff');grad.addColorStop(.55,'#5946eb');grad.addColorStop(1,'#3823bc');
+ g.fillStyle=grad;g.fillRect(0,0,512,512);
+ g.translate(256,256);g.rotate(-.106);
+ for(const [x,y,paint] of [[-156,-156,'#ffffff'],[-156,16,'#c4bdff'],[16,16,'#ffffff']]){
+  rounded(g,x,y,140,35);g.fillStyle=paint;g.fill();
+ }
+ g.translate(92,-92);g.fillStyle='#ffe389';g.beginPath();g.moveTo(0,-89);
+ g.bezierCurveTo(15,-24,24,-15,89,0);
+ g.bezierCurveTo(24,15,15,24,0,89);
+ g.bezierCurveTo(-15,24,-24,15,-89,0);
+ g.bezierCurveTo(-24,-15,-15,-24,0,-89);
+ g.closePath();g.fill();
+ return c;
+}
+function paint(){
+ const c=$('preview'),g=c.getContext('2d');
+ const w=source.width,h=source.height;
+ const p=Number($('pad').value),side=512*(1-2*p/100),f=Number($('pos').value)/100;
+ const cover=state.fit==='cover';
+ $('posRow').hidden=!cover||w===h;
+ $('posLabel').textContent=w>h?'가로 위치':'세로 위치';
+ $('posOut').textContent=$('pos').value+'%';$('padOut').textContent=p+'%';
+ g.clearRect(0,0,512,512);g.save();
+ if(state.shape==='circle'){g.beginPath();g.arc(256,256,256,0,Math.PI*2);g.clip()}
+ else if(state.shape==='round'){rounded(g,0,0,512,112);g.clip()}
+ if(state.bg!=='none'){g.fillStyle=state.bg;g.fillRect(0,0,512,512)}
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ if(cover) {
+  const span=Math.min(w,h);
+  g.drawImage(source,(w-span)*f,(h-span)*f,span,span,(512-side)/2,(512-side)/2,side,side);
+ } else {
+  const k=side/Math.max(w,h);
+  g.drawImage(source,(512-w*k)/2,(512-h*k)/2,w*k,h*k);
+ }
+ g.restore();
+ for(const n of [16,32,48,64])copyPixels($('s'+n),c);
+ const pix=$('s16').getContext('2d').getImageData(0,0,16,16);
+ for(const k of ['light','dark']) $(k).getContext('2d').putImageData(pix,0,0);
+}
+function copyPixels(dest,src){
+ const x=dest.getContext('2d');
+ x.clearRect(0,0,dest.width,dest.height);
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ x.drawImage(src,0,0,dest.width,dest.height);
+ return dest;
+}
+function choose(group,v,custom=false){
+ state[group]=v;
+ for(const b of $(group).querySelectorAll('button'))b.setAttribute('aria-pressed',String(!custom&&b.dataset.value===v));
+ if(group==='bg')$('custom').classList.toggle('active',custom);
+}
+function reset(){
+ choose('fit','contain');choose('shape','round');choose('bg','none');
+ $('pos').value='50';$('pad').value='0';$('custom').value='#ffaf42';$('size').value='512';
+ paint();
+}
+function setImage(next,example){
+ source=next;
+ $('source').textContent=example?'예시 로고':'내 이미지';
+ $('dims').textContent=source.width+' × '+source.height+' px';
+ $('back').hidden=example;
+ warn();reset();
+}
+for(const k of ['fit','shape','bg']){
+ for(const btn of $(k).querySelectorAll('button'))btn.onclick=()=>{choose(k,btn.dataset.value);paint()};
+}
+$('custom').oninput=()=>{choose('bg',$('custom').value,true);paint()};
+$('pad').oninput=$('pos').oninput=paint;
+$('back').onclick=()=>{revision++;setImage(demo(),true)};
+$('reset').onclick=()=>{warn();reset()};
+$('open').onclick=()=>$('file').click();
+async function load(files) {
+ if(!files?.length)return;
+ const id=++revision;
+ if(files.length!==1)return warn('한 번에 한 장씩 선택하세요.');
+ const file=files[0];
+ if(file.size>25*1024*1024)return warn('25 MiB 이하 이미지를 선택하세요.');
+ let url;
+ warn();
+ try{
+  const h=new Uint8Array(await file.slice(0,12).arrayBuffer());
+  if(id!==revision)return;
+  const check=(...bytes)=>bytes.every((v,i)=>h[i]===v);
+  if(!(check(255,216,255)||check(137,80,78,71,13,10,26,10)||(check(82,73,70,70)&&String.fromCharCode(...h.slice(8,12))==='WEBP')))
+    return warn('JPG, PNG, WebP 형식의 이미지를 선택하세요.');
+  const im=new Image();
+  url=URL.createObjectURL(file);
+  await new Promise((yes,no)=>{im.onload=yes;im.onerror=no;im.src=url});
+  if(id!==revision)return;
+  const w=im.naturalWidth,ht=im.naturalHeight;
+  if(!w||!ht)throw Error();
+  if(w>8192||ht>8192||w*ht>16777216)return warn('한 변 8,192px 이내, 전체 16,777,216픽셀 이하로 줄여 주세요.');
+  const next=document.createElement('canvas');next.width=w;next.height=ht;
+  const context=next.getContext('2d');context.drawImage(im,0,0);context.getImageData(0,0,1,1);
+  setImage(next,false);
+  say('이미지를 불러왔어요.');
+ }catch{if(id===revision)warn('이미지를 열 수 없어요. 파일 형식이나 크기를 확인해 주세요.')}
+ finally{if(url)URL.revokeObjectURL(url)}
+}
+$('file').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';load(files)};
+window.addEventListener('paste',e=>{if(e.clipboardData?.files.length){e.preventDefault();load(e.clipboardData.files)}});
+let level=0;
+window.addEventListener('dragenter',e=>{e.preventDefault();level++;$('stage').classList.add('over')});
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('dragleave',()=>{if(--level<=0){level=0;$('stage').classList.remove('over')}});
+window.addEventListener('drop',e=>{e.preventDefault();level=0;$('stage').classList.remove('over');load(e.dataTransfer.files)});
+function icon(){
+ return makeICO([16,32,48].map(n=>$('s'+n).getContext('2d').getImageData(0,0,n,n)));
+}
+function pngBytes(canvas){
+ const raw=atob(canvas.toDataURL('image/png').split(',')[1]);
+ return Uint8Array.from(raw,c=>c.charCodeAt(0));
+}
+function encode(n){
+ return pngBytes(n<=64?$('s'+n):n===512?$('preview'):copyPixels(square(n),$('preview')));
+}
+function fileName(n){
+ return n===180?'apple-touch-icon.png':n>=192?'icon-'+n+'x'+n+'.png':'favicon-'+n+'x'+n+'.png';
+}
+function download(kind) {
+ if(busy)return;
+ busy=true;
+ try{
+  let name,bytes,mime;
+  if(kind==='ico'){
+    name='favicon.ico';bytes=icon();mime='image/x-icon';
+  }else if(kind==='png'){
+    const n=Number($('size').value);
+    if(!sizes.includes(n))throw Error();
+    name=fileName(n);bytes=encode(n);mime='image/png';
+  }else{
+    const instructions=['도구모아24 · 파비콘 적용 방법','','1. favicon.ico를 홈페이지 최상위 폴더에 올리세요.','2. 홈페이지 HTML의 <head> 안에 아래 한 줄을 넣으세요.',$('snippet').textContent,'','PNG는 필요한 크기만 골라 쓰셔도 돼요.','홈 화면용 apple-touch-icon.png를 최상위 폴더에 올린 경우 다음 줄도 추가할 수 있어요.','<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">','','캐시가 남아 있으면 탭을 다시 열거나 새로고침하세요.'].join('\r\n');
+    const entries=[{name:'favicon.ico',bytes:icon()},...sizes.map(n=>({name:fileName(n),bytes:encode(n)})),{name:'README.txt',bytes:new TextEncoder().encode('\uFEFF'+instructions)}];
+    name='favicon-pack.zip';mime='application/zip';bytes=makeZIP(entries);
+  }
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([bytes],{type:mime}));
+  try{a.download=name;a.href=url;document.body.append(a);a.click()}
+  finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+  say(name+' 다운로드를 요청했어요.');
+  if(typeof window.gtag==='function')window.gtag('event','favicon_download',{icon_format:kind});
+ }catch{warn('파일을 만들 수 없어요. 이미지 크기를 줄이거나 브라우저를 새로고침해 주세요.')}
+ finally{busy=false}
+}
+for(const k of ['ico','png','zip']) $(k).onclick=()=>download(k);
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('snippet').textContent)}
+ catch{
+  const range=document.createRange();range.selectNodeContents($('snippet'));
+  const s=window.getSelection();s.removeAllRanges();s.addRange(range);
+  try{if(!document.execCommand('copy'))throw Error()}catch{return say('선택된 코드를 직접 복사하세요.')}
+ }
+ say('적용 코드를 복사했어요.');
+};
+setImage(demo(),true);
+
+})();
+</script>
+</body>
+</html>
